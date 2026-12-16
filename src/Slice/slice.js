@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit"
 
 const initialState = {
-    inProducts: [0]
+    inProducts: []
 }
 
 export const ProductSlice = createSlice({  //this 1 
@@ -10,12 +10,12 @@ export const ProductSlice = createSlice({  //this 1
 
     reducers: {
         addProducts: (state, action) => {
-            state.inProducts += action.payload
+            // state.inProducts = action.payload
         },
 
     }
 })
 
-export const { addProducts } = ProductSlice.actions
+export const { addProducts,  } = ProductSlice.actions
 export default ProductSlice.reducer //this 1 
 
