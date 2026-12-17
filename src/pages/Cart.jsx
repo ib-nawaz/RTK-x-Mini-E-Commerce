@@ -47,6 +47,7 @@ const Cart = () => {
     const priceInCart = cart.reduce(
         (acc, item) => acc + item.price * item.quantity, 0
     )
+    
 
     return (
         <div className="max-w-7xl mx-auto px-3 sm:px-5 py-6 sm:py-8 min-h-[70vh]">
