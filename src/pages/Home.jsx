@@ -75,7 +75,6 @@ const Home = () => {
 
                         <p className="text-sm text-amber-500 font-medium mt-1">Rating : {item.rating}</p>
                         <p className="text-sm text-green-600 font-medium">Stock : {item.stock}</p>
-                        <p className="text-sm text-gray-500 line-clamp-1">Tags : {item.tags}</p>
 
                         <br></br>
 
