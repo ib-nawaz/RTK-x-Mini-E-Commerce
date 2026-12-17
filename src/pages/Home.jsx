@@ -51,7 +51,7 @@ const Home = () => {
     }, [])
 
     return (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 px-4 py-6 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 px-4 py-6 max-w-7xl mx-auto">
             {loading ? (
                 <div className="col-span-full w-full min-h-[70vh] flex justify-center items-center">
                     <div className="w-14 h-14 border-4 border-gray-300 border-t-blue-600 rounded-full animate-spin"></div>
