@@ -1,8 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit"
-
+import toast from "react-hot-toast"
 
 const initialState = {
-    inProducts: []
+    inProducts: [],
 }
 
 export const ProductSlice = createSlice({  //this 1 
@@ -19,10 +19,32 @@ export const ProductSlice = createSlice({  //this 1
                 prev.id !== action.payload
             )
         },
-
         adjustproduct: (state, action) => {
-            // state.inProducts = 
+
+            let { id, stock, type, quantity } = action.payload
+
+            let findProduct = state.inProducts.find(
+                (item) => item.id === id
+            )
+
+            if (findProduct && type === "+") {
+                if (stock > quantity) {
+                    findProduct.quantity++
+                } else {
+                    toast("Stocks are Limited HurryUp")
+                }
+
+            } else {
+                if (quantity > 1) {
+                    findProduct.quantity--
+                }
+                else {
+                    toast.error("Minimum quantity is 1!")
+                }
+            }
+
         },
+
         settleProduct: (state, action) => {
             state.inProducts = action.payload
         }
