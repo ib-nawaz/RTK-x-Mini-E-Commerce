@@ -44,14 +44,14 @@ const Cart = () => {
         dispatch(adjustproduct(({ id, stock, type, quantity })))
     }
 
-    const subtotal =
-        cart.reduce(
-            (total, item) => total + item.price * item.quantity, 0
-        )
+    // const subtotal =
+    //     cart.reduce(
+    //         (total, item) => total + item.price * item.quantity, 0
+    //     )
 
-    const discount = subtotal * 0.20
-    const delivery = 15
-    const total = subtotal - discount + delivery
+    // const discount = subtotal * 0.20
+    // const delivery = 15
+    // const total = subtotal - discount + delivery
 
     return (
         <div className="max-w-7xl mx-auto px-3 sm:px-5 py-6 sm:py-8 min-h-[70vh]">
@@ -223,7 +223,7 @@ const Cart = () => {
                 </Link>
             </div>
 
-        {/* </div> */}
+            {/* </div> */}
 
         </div >
     )
