@@ -41,17 +41,12 @@ const Cart = () => {
     }
 
     function handleQty(id, stock, type, quantity) {
-        dispatch(adjustproduct(({ id, stock, type, quantity })))
+        dispatch(adjustproduct({ id, stock, type, quantity }))
     }
 
-    const subtotal =
-        cart.reduce(
-            (total, item) => total + item.price * item.quantity, 0
-        )
-
-    const discount = subtotal * 0.20
-    const delivery = 15
-    const total = subtotal - discount + delivery
+    const priceInCart = cart.reduce(
+        (acc, item) => acc + item.price * item.quantity, 0
+    )
 
     return (
         <div className="max-w-7xl mx-auto px-3 sm:px-5 py-6 sm:py-8 min-h-[70vh]">
@@ -169,7 +164,7 @@ const Cart = () => {
                 </div>
 
                 {/* RIGHT - Order Summary */}
-                {/* 
+
 
                 <div className="lg:col-span-2 w-full">
 
@@ -184,47 +179,34 @@ const Cart = () => {
                         <div className="flex justify-between mb-4 sm:mb-5 text-gray-500 text-sm sm:text-base">
                             <span>Subtotal</span>
                             <span className="text-black font-semibold">
-                                ${subtotal.toFixed(2)}
+                                ${priceInCart.toFixed(2)}
                             </span>
                         </div>
 
-
-
-                        <div className="flex justify-between mb-4 sm:mb-5 text-gray-500 text-sm sm:text-base">
-                            <span>Delivery Fee</span>
-                            <span className="text-black font-semibold">
-                                ${cart.length > 3 ? 0 : 5}
-                            </span>
-                        </div>
 
                         <hr className="my-4 sm:my-5 border-gray-200" />
 
-
-
                         <div className="flex justify-between text-lg sm:text-xl font-bold text-gray-800">
                             <span>Total</span>
-                            <span className="text-blue-600">${cart.length ? total.toFixed(2) : "0.00"}</span>
+                            <span className="text-blue-600">${cart.length ? priceInCart.toFixed(2) : "0.00"}</span>
                         </div>
 
-                    </div> */}
+                    </div>
 
 
+                    {/* Checkout */}
 
+                    <Link to={'/home'}>
+                        <button className="w-full bg-black text-white rounded-full py-3 sm:py-4 mt-5 sm:mt-6 flex justify-center items-center gap-3 text-sm sm:text-base font-medium shadow-md hover:bg-gray-800 hover:shadow-lg transition hover:scale-[0.98] cursor-pointer">
 
-                {/* Checkout */}
+                            Go to Checkout
+                            <ArrowRight size={20} />
 
-                <Link to={'/home'}>
-                    <button className="w-full bg-black text-white rounded-full py-3 sm:py-4 mt-5 sm:mt-6 flex justify-center items-center gap-3 text-sm sm:text-base font-medium shadow-md hover:bg-gray-800 hover:shadow-lg transition hover:scale-[0.98] cursor-pointer">
+                        </button>
+                    </Link>
+                </div>
 
-                        Go to Checkout
-                        <ArrowRight size={20} />
-
-                    </button>
-                </Link>
             </div>
-
-        {/* </div> */}
-
         </div >
     )
 }
